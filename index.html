@@ -19,12 +19,12 @@
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Board Stupid: Aim high, hit the wall. A dartboard with googly eyes on a pub wall, with one dart in it and three more in the wallpaper." />
+    <meta property="og:image:alt" content="Board Stupid: Aim high, hit the wall. A dartboard with googly eyes on a pub wall, with two darts in it, one in the wallpaper, and a portrait of the dog." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Board Stupid" />
     <meta name="twitter:description" content="Aim high, hit the wall." />
     <meta name="twitter:image" content="__SITE_URL__assets/img/og-image.jpg" />
-    <meta name="twitter:image:alt" content="Board Stupid: Aim high, hit the wall. A dartboard with googly eyes on a pub wall, with one dart in it and three more in the wallpaper." />
+    <meta name="twitter:image:alt" content="Board Stupid: Aim high, hit the wall. A dartboard with googly eyes on a pub wall, with two darts in it, one in the wallpaper, and a portrait of the dog." />
     <link rel="canonical" href="__SITE_URL__" />
     <link rel="icon" type="image/png" sizes="32x32" href="%BASE_URL%assets/ui/favicon-32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="%BASE_URL%assets/ui/apple-touch-icon.png" />
@@ -107,10 +107,70 @@
   </head>
   <body>
     <div id="app" data-state="title">
+      <canvas id="scene" role="img" aria-label="A dartboard with googly eyes on a pub wall"></canvas>
+
+      <svg class="sprite" aria-hidden="true">
+        <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.500 6v12M15.500 6v12" fill="none" stroke="currentColor" stroke-width="3.600" stroke-linecap="round"/></symbol>
+        <symbol id="i-on" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500l4.500 3.800V5.700L7.500 9.500z" fill="currentColor" stroke="currentColor" stroke-width="1.500" stroke-linejoin="round"/><path d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+        <symbol id="i-off" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500l4.500 3.800V5.700L7.500 9.500z" fill="currentColor" stroke="currentColor" stroke-width="1.500" stroke-linejoin="round"/><path d="M15.500 9.500l5 5M20.500 9.500l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+      </svg>
+
       <main id="title">
         <h1><img class="logo" src="%BASE_URL%assets/ui/logo.webp" width="1200" height="720" alt="Board Stupid: Aim high, hit the wall." /></h1>
-        <p>Not open yet. Somebody’s still pulling darts out of the wall.</p>
+        <div class="choose mat">
+          <fieldset class="levels snug" id="board"><legend>Board</legend></fieldset>
+          <fieldset class="levels snug" id="game"><legend>Game</legend></fieldset>
+          <fieldset class="levels snug" id="who"><legend>Who’s playing</legend></fieldset>
+          <p id="line" class="line" role="status"></p>
+          <button id="go" class="big" type="button">Step up</button>
+          <div class="row"><button id="multiplayer" class="small" type="button">Multiplayer</button><button id="paper" class="small" type="button">Redecorate</button></div>
+        </div>
       </main>
+
+      <div id="hud">
+        <div id="rail" aria-hidden="true"></div>
+        <button id="pause" class="round" type="button" aria-label="Pause"><svg aria-hidden="true"><use href="#i-pause"/></svg></button>
+        <p id="remark" class="mat" aria-hidden="true"></p>
+        <p id="count" aria-hidden="true"></p>
+        <p id="route" aria-hidden="true"></p>
+        <div id="meter" aria-hidden="true"><i></i></div>
+        <p id="help"></p>
+      </div>
+      <p id="status" class="unseen" role="status"></p>
+
+      <section id="results" class="screen" aria-labelledby="end">
+        <div class="card mat">
+          <h2 id="end"></h2>
+          <p id="verdict"></p>
+          <table id="card"></table>
+          <div class="row"><button id="again" class="big" type="button"><span></span></button><button id="home" class="small" type="button"><span>Change things</span></button></div>
+        </div>
+      </section>
+
+      <section id="paused" class="screen" aria-labelledby="paused-title">
+        <div class="card mat">
+          <h2 id="paused-title">Mind the board.</h2>
+          <dl class="for-touch"><div><dt>Aim</dt><dd>Drag anywhere on the wall.</dd></div><div><dt>Throw</dt><dd>Pull the dart down, then flick it up.</dd></div></dl>
+          <dl class="for-keys">
+            <div><dt>Mouse</dt><dd>Move to aim. Press, pull down, then flick up.</dd></div>
+            <div><dt>Keys</dt><dd>Arrows aim, and <kbd>Shift</kbd> goes slowly. Hold <kbd>Space</kbd>, and let go in the green.</dd></div>
+          </dl>
+          <p>Too hard goes high, too soft drops, and crooked goes sideways.</p>
+          <button id="resume" class="big" type="button">Carry on</button>
+          <div class="row"><button id="leave" class="small" type="button">Leave the match</button></div>
+        </div>
+      </section>
+
+      <section id="meeting" class="screen" aria-labelledby="meeting-title">
+        <div class="card mat">
+          <h2 id="meeting-title"></h2>
+          <canvas id="code" role="img" aria-label="QR code that opens this match on another device"></canvas>
+          <p id="meeting-line" role="status"></p>
+          <button id="meeting-leave" class="small" type="button"><span></span></button>
+        </div>
+      </section>
+
+      <nav class="top" aria-label="Game"><button id="mute" class="round" type="button" aria-pressed="false" aria-label="Mute"><svg class="on" aria-hidden="true"><use href="#i-on"/></svg><svg class="off" aria-hidden="true"><use href="#i-off"/></svg></button></nav>
       <div id="splash" role="status"><img src="%BASE_URL%assets/ui/logo.webp" width="1200" height="720" alt="Board Stupid: Aim high, hit the wall." /><progress max="1" value="0" aria-label="Loading"></progress></div>
     </div>
     <script type="module" src="/src/main.ts"></script>
