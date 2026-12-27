@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- The wall, from the oche: scene.html is the artwork, scene.html?card the social card. A picture until the game can pose for its own. The board is on the right, to leave room for the logo. -->
+<meta charset="utf-8" />
+<body></body>
+<script src="draw.js"></script>
+<script>
+  const X = 1640, Y = 520, R = 395
+  scene(`
+    <rect width="2400" height="1200" fill="#6a1826"/><g opacity="0.34" fill="none" stroke="#f0b13c" stroke-width="6">${Array.from({ length: 9 }, (_, j) => Array.from({ length: 18 }, (_, i) => `<path transform="translate(${i * 144 + (j % 2) * 72} ${j * 112 + 20})" d="M0-46C27-24 27 24 0 46-27 24-27-24 0-46ZM0-18v36M-40 0h10M30 0h10"/>`).join('')).join('')}</g>
+    <rect width="2400" height="1200" fill="url(#lamp)"/>
+    ${cover('<rect y="1010" width="2400" height="190"/>', '#17503b', 'woodV')}<g stroke="#0a2c20" stroke-width="6">${Array.from({ length: 24 }, (_, i) => `<path d="M${i * 104 + 40} 1040V1200"/>`).join('')}</g><rect y="996" width="2400" height="40" fill="#0e3829"/><rect y="996" width="2400" height="9" fill="#2f7a5c"/>
+    <!-- Old holes, from everybody before you. -->
+    <g fill="#2a0810">${[[1190, 160], [1236, 330], [1160, 640], [1215, 820], [2080, 330], [2240, 420], [2205, 700], [2160, 880], [2300, 560], [1120, 420], [1690, 66], [2330, 300], [1255, 930]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="7"/>`).join('')}</g>
+    <circle cx="${X + 26}" cy="${Y + 40}" r="${R + 14}" fill="#000" opacity="0.55" filter="url(#soft)"/>${dartboard(X, Y, R, { look: [0.75, -0.75] })}
+    ${dart(1530, 745, -4, 1.05, '#1b5fc4')}${dart(2110, 140, 6, 1.05, '#1b5fc4')}${dart(2125, 560, -10, 1.05, '#1b5fc4')}${dart(1112, 790, 4, 1.05, '#e9a21f')}
+    <g stroke="#ffe9a8" stroke-width="8" stroke-linecap="round"><path d="M2082 102l-26-30M2116 94l4-40M2062 144l-40 2"/></g>`,
+    { defs: `<filter id="soft" x="-0.3" y="-0.3" width="1.600" height="1.600"><feGaussianBlur stdDeviation="22"/></filter><radialGradient id="lamp" gradientUnits="userSpaceOnUse" cx="${X}" cy="440" r="1500"><stop offset="0" stop-color="#ffd9a0" stop-opacity="0.38"/><stop offset="0.45" stop-color="#ffd9a0" stop-opacity="0.04"/><stop offset="1" stop-color="#12030a" stop-opacity="0.65"/></radialGradient>`, x: 0.27, y: 0.47, wide: 560 })
+</script>

@@ -1,0 +1,9 @@
+<!doctype html>
+<!-- The logo, 1200 × 720. The o in Board is one, and a dart has missed it. scripts/artwork.mjs takes its picture. -->
+<meta charset="utf-8" />
+<body></body>
+<script src="draw.js"></script>
+<script>
+  const o = { width: 200, edge: '<circle cy="-80" r="98"/>', draw: dartboard(0, -80, 104, { numbers: false, eye: 0.36, look: [0.75, 0.75] }) }
+  logo({ fill: '#2b1d3d', stitch: '#c9232d', tag: 'Aim high, hit the wall.', tagWidth: 680, tagY: 594, lines: [{ y: 272, size: 278, parts: ['B', o, 'ard'] }, { y: 508, size: 258, parts: ['Stupid'], color: '#c9232d' }], front: dart(905, 360, -8, 0.95, GREEN) })
+</script>
