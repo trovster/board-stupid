@@ -71,9 +71,9 @@ export class BoardView {
     this.lit = key; if (!parts.length) return
     const wide = Math.PI / Math.max(1, slices), g = mergeGeometries(parts.slice(0, 1).flatMap(p => { const a = p.slice * wide * 2; return p.slice < 0 ? [sector(p.ring.inner, p.ring.outer, 0, Math.PI * 2)] : [sector(p.ring.inner, p.ring.outer, a - wide, a + wide)] })); this.glow.geometry.dispose(); this.glow.geometry = g
   }
-  /** `shown`: whether the face is out. While somebody is aiming it's only a ghost, so that it never hides a number. */
+  /** `shown`: whether the face is out. While somebody is throwing it's gone completely, so that it never hides a number. */
   update(dt: number, time: number, to: Point, shown: boolean, mood: Mood) {
-    const k = 1 - Math.exp(-dt * 12); this.seen += ((shown ? 1 : 0.13) - this.seen) * k
+    const k = 1 - Math.exp(-dt * 12); this.seen += ((shown ? 1 : 0) - this.seen) * k
     for (const s of this.skins) s.opacity = this.seen
     this.face.visible = this.seen > 0.02
     const blink = time % 4.3 < 0.13 ? 1 : 0; this.shut += ((mood === 'shut' ? 1 : mood === 'wide' ? 0 : Math.max(blink, 0.22)) - this.shut) * (1 - Math.exp(-dt * 22))
