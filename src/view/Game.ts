@@ -384,7 +384,6 @@ export class Game {
     const touch = this.app.classList.contains('touch'), help = !this.mine || this.helped || this.since < 0.8 && !this.arm.held ? '' : this.arm.held && this.pull > 0.2 ? 'Now flick it up' : touch ? 'Drag to aim. Pull the dart down, then flick' : 'Move to aim. Press, pull down, and flick up. Or hold Space'
     if (help && !this.telling && ui.help.textContent !== help) ui.help.textContent = help
     ui.help.toggleAttribute('data-show', !!this.telling || !!help && !this.saying); ui.meter.toggleAttribute('data-show', this.power > 0 && this.mine); if (this.power) ui.meter.style.setProperty('--power', String(this.power))
-    this.sound?.room(state === 'paused' ? 0 : state === 'playing' ? (this.flying?.big ? 0.05 : 0.7) : 0.5)
     stage.render()
   }
   private wasWide = 0
