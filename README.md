@@ -6,7 +6,7 @@
 
 [![Play Board Stupid](play-the-game.svg)](https://board-stupid.games.trovster.com)
 <br>
-[Find out more](https://games.trovster.com/board-stupid/)
+[Find out more](https://games.trovster.com/dog-and-duffer/board-stupid/)
 
 A classic game of pub darts. Aim, throw, and try to miss the wallpaper. One of the games at the Dog & Duffer, a local English pub: nobody’s any good.
 
